@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALERT'ELLE — Un geste, une vie sauvée</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --violet: #6B21A8;
+  --violet-mid: #9333EA;
+  --violet-light: #F3E8FF;
+  --rose: #F472B6;
+  --rose-light: #FCE7F3;
+  --white: #FFFFFF;
+  --dark: #1E1B2E;
+  --gray: #6B7280;
+  --gray-light: #F9FAFB;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #E9D5FF;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  color: var(--violet);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--violet-mid); }
+.nav-cta {
+  background: var(--violet-mid) !important;
+  color: white !important;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600 !important;
+}
+.hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1E1B2E 0%, #4C1D95 50%, #6B21A8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,114,182,0.15) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(147,51,234,0.2) 0%, transparent 70%);
+  bottom: -50px; left: -50px;
+}
+.hero-content {
+  text-align: center;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.9);
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+.hero-logo {
+  width: 100px; height: 100px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 28px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+.hero h1 span { color: var(--rose); }
+.hero-slogan {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 40px;
+  line-height: 1.6;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose), #E879A0);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 30px rgba(244,114,182,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(244,114,182,0.5); }
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2); }
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+.stat {
+  text-align: center;
+  color: white;
+}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--rose);
+  display: block;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ===== SECTION PROBLÈME ===== */
+.section { padding: 80px 24px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  display: inline-block;
+  background: var(--violet-light);
+  color: var(--violet-mid);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--dark);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-title span { color: var(--violet-mid); }
+.section-sub {
+  font-size: 1rem;
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.probleme-bg { background: var(--gray-light); }
+.chiffre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.chiffre-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid #E9D5FF;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.chiffre-card:hover { transform: translateY(-4px); }
+.chiffre-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  color: var(--violet-mid);
+  display: block;
+  margin-bottom: 8px;
+}
+.chiffre-label { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+
+/* ===== COMMENT ÇA MARCHE ===== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.step-card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px 28px;
+  border: 1px solid #E9D5FF;
+  position: relative;
+  overflow: hidden;
+}
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--violet-mid), var(--rose));
+}
+.step-num {
+  width: 40px; height: 40px;
+  background: var(--violet-light);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  color: var(--violet-mid);
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+.step-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.step-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+.step-icon { font-size: 2rem; margin-bottom: 12px; }
+
+/* ===== FONCTIONNALITÉS ===== */
+.features-bg { background: linear-gradient(135deg, #1E1B2E, #4C1D95); }
+.features-bg .section-tag { background: rgba(255,255,255,0.1); color: white; }
+.features-bg .section-title { color: white; }
+.features-bg .section-sub { color: rgba(255,255,255,0.7); }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.feature-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+.feature-card:hover { background: rgba(255,255,255,0.12); }
+.feature-icon {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+.feature-title { font-size: 1rem; font-weight: 600; color: white; margin-bottom: 8px; }
+.feature-desc { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+/* ===== CAMOUFLAGE ===== */
+.camouflage-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 48px;
+}
+.camouflage-text .highlight {
+  background: var(--violet-light);
+  border-left: 4px solid var(--violet-mid);
+  padding: 16px 20px;
+  border-radius: 0 12px 12px 0;
+  margin-top: 24px;
+  font-size: 0.95rem;
+  color: var(--dark);
+  line-height: 1.6;
+}
+.phone-mockup {
+  background: var(--dark);
+  border-radius: 36px;
+  padding: 20px;
+  max-width: 280px;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(107,33,168,0.3);
+}
+.phone-screen {
+  background: #F5F3FF;
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+}
+.calc-title {
+  font-size: 0.7rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.calc-display {
+  background: var(--dark);
+  color: white;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: right;
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.calc-btn {
+  background: white;
+  border-radius: 10px;
+  padding: 10px 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dark);
+  text-align: center;
+}
+.calc-btn.op { background: var(--violet-light); color: var(--violet-mid); }
+.calc-btn.eq { background: var(--violet-mid); color: white; }
+.secret-hint {
+  margin-top: 12px;
+  font-size: 0.65rem;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* ===== À PROPOS ===== */
+.about-bg { background: var(--gray-light); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 48px;
+  align-items: start;
+}
+.about-card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid #E9D5FF;
+}
+.about-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--violet);
+  margin-bottom: 12px;
+}
+.about-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+.about-tag {
+  display: inline-block;
+  background: var(--violet-light);
+  color: var(--violet-mid);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ===== TÉLÉCHARGER ===== */
+.download-section {
+  background: linear-gradient(135deg, var(--violet-mid), var(--rose));
+  padding: 80px 24px;
+  text-align: center;
+}
+.download-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: white;
+  margin-bottom: 16px;
+}
+.download-section p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.05rem;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+.download-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-download {
+  background: white;
+  color: var(--violet-mid);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.btn-download:hover { transform: translateY(-2px); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+footer span { color: var(--rose); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .camouflage-content { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .phone-mockup { max-width: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">🛡️ ALERT'ELLE</a>
+  <div class="nav-links">
+    <a href="#probleme">Le problème</a>
+    <a href="#comment">Comment ça marche</a>
+    <a href="#fonctionnalites">Fonctionnalités</a>
+    <a href="#about">À propos</a>
+    <a href="#telecharger" class="nav-cta">📲 Télécharger</a>
+  </div>
+  <div class="hamburger">☰</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇨🇮 Côte d'Ivoire · Application mobile de sécurité</div>
+    <div class="hero-logo">🛡️</div>
+    <h1>ALERT'<span>ELLE</span></h1>
+    <p class="hero-slogan">Un geste, une vie sauvée</p>
+    <div class="hero-btns">
+      <a href="#telecharger" class="btn-primary">📲 Télécharger l'app</a>
+      <a href="#comment" class="btn-secondary">Découvrir →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10 467</span>
+        <span class="stat-label">Cas de VBG en CI</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Appuis pour alerter</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Gratuit & discret</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈME -->
+<section class="section probleme-bg" id="probleme">
+  <div class="container">
+    <div class="section-tag">Le problème</div>
+    <h2 class="section-title">Les violences basées sur le genre,<br><span>une réalité en Côte d'Ivoire</span></h2>
+    <p class="section-sub">Chaque chiffre représente une personne. Chaque personne mérite une solution concrète et accessible.</p>
+    <div class="chiffre-grid">
+      <div class="chiffre-card">
+        <span class="chiffre-num">10 467</span>
+        <span class="chiffre-label">Cas de violences basées sur le genre recensés en Côte d'Ivoire</span>
+      </div>
+      <div class="chiffre-card">
+        <span class="chiffre-num">1/3</span>
+        <span class="chiffre-label">Des victimes n'osent pas demander de l'aide par peur de représailles</span>
+      </div>
+      <div class="chiffre-card">
+        <span class="chiffre-num">24h</span>
+        <span class="chiffre-label">C'est le délai critique pendant lequel une intervention peut tout changer</span>
+      </div>
+      <div class="chiffre-card">
+        <span class="chiffre-num">0€</span>
+        <span class="chiffre-label">ALERT'ELLE est entièrement gratuite pour toutes les victimes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="section" id="comment">
+  <div class="container">
+    <div class="section-tag">Comment ça marche</div>
+    <h2 class="section-title">Simple. Discret. <span>Efficace.</span></h2>
+    <p class="section-sub">En 3 étapes, ALERT'ELLE devient ton alliée silencieuse en cas de danger.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">📲</div>
+        <div class="step-num">1</div>
+        <h3 class="step-title">Installe CalcPro</h3>
+        <p class="step-desc">L'app se déguise en calculatrice sur ton téléphone. Personne ne sait qu'ALERT'ELLE existe. C'est ton secret.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">👥</div>
+        <div class="step-num">2</div>
+        <h3 class="step-title">Ajoute tes contacts</h3>
+        <p class="step-desc">Configure tes contacts de confiance — famille, amis, voisins. Ils seront alertés automatiquement en cas de danger.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🆘</div>
+        <div class="step-num">3</div>
+        <h3 class="step-title">3 appuis = une alerte</h3>
+        <p class="step-desc">En cas de danger, appuie 3 fois sur le bouton SOS. Ta position GPS est envoyée instantanément à tous tes contacts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONNALITÉS -->
+<section class="section features-bg" id="fonctionnalites">
+  <div class="container">
+    <div class="section-tag">Fonctionnalités</div>
+    <h2 class="section-title" style="color:white">Tout ce dont tu as besoin<br><span style="color:#F472B6">pour te protéger</span></h2>
+    <p class="section-sub">ALERT'ELLE va bien au-delà du bouton SOS.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(239,68,68,0.2)">🆘</div>
+        <h4 class="feature-title">Bouton SOS discret</h4>
+        <p class="feature-desc">3 appuis rapides déclenchent l'alerte. Simple, rapide, efficace même en situation de stress.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(59,130,246,0.2)">📍</div>
+        <h4 class="feature-title">Localisation GPS</h4>
+        <p class="feature-desc">Ta position exacte est envoyée via Google Maps à tous tes contacts en temps réel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(244,114,182,0.2)">🤫</div>
+        <h4 class="feature-title">Mode camouflage</h4>
+        <p class="feature-desc">L'app se déguise en calculatrice "CalcPro". Ton agresseur ne saura jamais qu'elle existe.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(234,179,8,0.2)">📒</div>
+        <h4 class="feature-title">Journal d'incidents</h4>
+        <p class="feature-desc">Documente les incidents avec photos et audio. Des preuves précieuses pour une future plainte.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(16,185,129,0.2)">💜</div>
+        <h4 class="feature-title">Centre de ressources</h4>
+        <p class="feature-desc">Police, ONG Bloom, Ministère de la Femme, aide juridique — tous en un clic.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(147,51,234,0.2)">👥</div>
+        <h4 class="feature-title">Contacts de confiance</h4>
+        <p class="feature-desc">Gère ta liste de proches. Ils reçoivent une alerte SMS avec ta position dès que tu appuies sur SOS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMOUFLAGE -->
+<section class="section" id="camouflage">
+  <div class="container">
+    <div class="section-tag">Le secret d'ALERT'ELLE</div>
+    <div class="camouflage-content">
+      <div class="camouflage-text">
+        <h2 class="section-title">Une calculatrice en apparence.<br><span>Une armure en réalité.</span></h2>
+        <p class="section-sub">Pour ceux qui surveillent les téléphones, qui contrôlent les appels, qui vérifient les applications installées…</p>
+        <p class="section-sub" style="margin-top:16px">ALERT'ELLE est invisible. Elle s'appelle <strong>CalcPro</strong> sur l'écran d'accueil. Rien de suspect. Rien d'inquiétant.</p>
+        <div class="highlight">
+          💡 <strong>C'est la première ligne de défense :</strong> que ton agresseur ne sache pas que tu as un outil pour t'en sortir.
+        </div>
+      </div>
+      <div>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <p class="calc-title">CalcPro</p>
+            <div class="calc-display">0</div>
+            <div class="calc-grid">
+              <div class="calc-btn op">C</div>
+              <div class="calc-btn op">+/-</div>
+              <div class="calc-btn op">%</div>
+              <div class="calc-btn op">÷</div>
+              <div class="calc-btn">7</div>
+              <div class="calc-btn">8</div>
+              <div class="calc-btn">9</div>
+              <div class="calc-btn op">×</div>
+              <div class="calc-btn">4</div>
+              <div class="calc-btn">5</div>
+              <div class="calc-btn">6</div>
+              <div class="calc-btn op">−</div>
+              <div class="calc-btn">1</div>
+              <div class="calc-btn">2</div>
+              <div class="calc-btn">3</div>
+              <div class="calc-btn op">+</div>
+              <div class="calc-btn" style="grid-column:span 2">0</div>
+              <div class="calc-btn">.</div>
+              <div class="calc-btn eq">=</div>
+            </div>
+            <p class="secret-hint">⚙️ Paramètres → Accéder à ALERT'ELLE</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="section about-bg" id="about">
+  <div class="container">
+    <div class="section-tag">À propos</div>
+    <h2 class="section-title">Un projet né d'un <span>engagement réel</span></h2>
+    <p class="section-sub">ALERT'ELLE n'est pas juste un projet scolaire. C'est une réponse concrète à une douleur réelle.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-tag">👩🏾‍💻 La créatrice</div>
+        <h3>Henriette Kragba</h3>
+        <p>Community Manager et développeuse en formation, basée à Abidjan. Vice-Présidente de la Promotion 21 du programme <strong>SheIsTheCode</strong> — un programme d'excellence qui forme les femmes aux métiers du numérique en Côte d'Ivoire.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-tag">💜 L'engagement</div>
+        <h3>FE2D — Femmes, Droits et Développement</h3>
+        <p>Community Manager bénévole pour l'ONG FE2D, dédiée aux droits des femmes et au développement en Côte d'Ivoire. ALERT'ELLE est né de cet engagement : utiliser la technologie comme outil de protection et d'empowerment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉLÉCHARGER -->
+<section class="download-section" id="telecharger">
+  <div class="container">
+    <h2>Télécharge ALERT'ELLE</h2>
+    <p>Gratuit. Discret. Disponible sur Android.<br>Partage avec ceux qui en ont besoin.</p>
+    <div class="download-btns">
+      <a href="https://expo.dev/accounts/paula256/projects/calcpro/builds/18fe455b-bf62-409d-8569-f2272c34243a" target="_blank" class="btn-download">📲 Télécharger l'APK Android</a>
+      <a href="https://expo.dev/accounts/paula256/projects/calcpro/builds/18fe455b-bf62-409d-8569-f2272c34243a" target="_blank" class="btn-download" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.4)">📤 Partager l'app</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>🛡️ <strong style="color:white">ALERT'ELLE</strong> — <span>Un geste, une vie sauvée</span></p>
+  <p style="margin-top:8px">Créé avec 💜 par <strong style="color:white">Henriette Kragba</strong> · SheIsTheCode P21 · Abidjan, Côte d'Ivoire</p>
+  <p style="margin-top:8px">© 2026 ALERT'ELLE · Tous droits réservés</p>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Hamburger menu
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '70px';
+    navLinks.style.right = '24px';
+    navLinks.style.background = 'white';
+    navLinks.style.padding = '20px';
+    navLinks.style.borderRadius = '16px';
+    navLinks.style.boxShadow = '0 8px 30px rgba(0,0,0,0.1)';
+    navLinks.style.border = '1px solid #E9D5FF';
+  });
+</script>
+
+</body>
+</html>
